@@ -11,6 +11,12 @@ say() { printf '%s\n' "$*"; }
 ok()  { printf '  \033[32m✓\033[0m %s\n' "$*"; }
 bad() { printf '  \033[31m✗\033[0m %s\n' "$*"; FAIL=1; }
 
+# Каталог amd/build может отсутствовать в свежей копии рабочего окружения —
+# восстанавливаем его из amd/src (сборка детерминированная).
+if [[ ! -f "$SRC/amd/build/bridge.min.js" ]] && command -v python3 >/dev/null 2>&1; then
+  python3 "$DIR/tools/build-amd.py" >/dev/null 2>&1 || true
+fi
+
 say "1. PHP-синтаксис"
 if command -v php >/dev/null 2>&1; then
   while IFS= read -r f; do
@@ -97,12 +103,23 @@ for f in version.php lib.php mod_form.php view.php db/install.xml db/access.php 
   if [ -f "$SRC/$f" ]; then ok "$f"; else bad "нет файла $f"; fi
 done
 
-say "8. Сборка ZIP"
+say "8. Проверка ZIP как в Moodle"
+if command -v php >/dev/null 2>&1 && [ -f "$DIR/mod_cosmolab.zip" ]; then
+  if php "$DIR/tools/check-zip.php" "$DIR/mod_cosmolab.zip" >/tmp/cosmolab-zip.log 2>&1; then
+    ok "Moodle определит тип плагина: $(grep 'ОПРЕДЕЛЁННЫЙ КОМПОНЕНТ' /tmp/cosmolab-zip.log | cut -d: -f2 | tr -d ' ')"
+  else
+    bad "архив не пройдёт проверку Moodle (см. tools/check-zip.php)"
+  fi
+else
+  say "  (php или архив не найдены — шаг пропущен)"
+fi
+
+say "9. Сборка ZIP"
 if [ -x "$DIR/tools/build-zip.sh" ]; then
   if "$DIR/tools/build-zip.sh" >/dev/null 2>&1; then
-    listing="$(unzip -l "$DIR/dist/mod_cosmolab.zip" 2>/dev/null || python3 -c "import zipfile,sys;print('\\n'.join(zipfile.ZipFile(sys.argv[1]).namelist()))" "$DIR/dist/mod_cosmolab.zip")"
+    listing="$(unzip -l "$DIR/mod_cosmolab.zip" 2>/dev/null || python3 -c "import zipfile,sys;print('\\n'.join(zipfile.ZipFile(sys.argv[1]).namelist()))" "$DIR/mod_cosmolab.zip")"
     case "$listing" in
-    *cosmolab/version.php*) ok "dist/mod_cosmolab.zip собран, корень архива — cosmolab/" ;;
+    *cosmolab/version.php*) ok "mod_cosmolab.zip собран, корень архива — cosmolab/" ;;
     *) bad "в архиве нет cosmolab/version.php" ;;
     esac
   else
