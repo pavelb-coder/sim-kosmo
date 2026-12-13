@@ -88,7 +88,11 @@ irm https://raw.githubusercontent.com/pavelb-coder/sim-kosmo/main/run-online.ps1
 
   (без флага `--push-main` скрипт только перебазирует и пушит ветку на актуальный `main`).
 
-Плагин для Moodle: [MOODLE-PLUGIN.md](https://github.com/pavelb-coder/sim-kosmo/blob/moodle-plugin/MOODLE-PLUGIN.md).
+Плагин для Moodle — готовый архив и инструкция:
+**[Releases → mod_cosmolab.zip](https://github.com/pavelb-coder/sim-kosmo/releases/latest)** ·
+[MOODLE-PLUGIN.md](https://github.com/pavelb-coder/sim-kosmo/blob/moodle-plugin/MOODLE-PLUGIN.md).
+Скачивайте именно `mod_cosmolab.zip`, а не «Code → Download ZIP»: во втором случае внутри архив
+всего репозитория и Moodle отвечает «Не удается определить тип плагина».
 
 ---
 
