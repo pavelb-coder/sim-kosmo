@@ -20,6 +20,7 @@ moodle/
 ├── tools/check-plugin.sh    самопроверка плагина без установленного Moodle
 ├── tools/logic-test.php     автономный тест логики (35 проверок, без Moodle)
 ├── tools/build-amd.py       сборка amd/build/bridge.min.js из amd/src (без Node.js)
+├── tools/check-zip.php      проверка архива так же, как это делает Moodle
 └── dist/mod_cosmolab.zip    готовый архив для «Установки плагинов» в Moodle
 ```
 
@@ -39,10 +40,16 @@ moodle/
 
 ## Быстрая установка
 
-1. Возьмите `moodle/dist/mod_cosmolab.zip` (или соберите: `cd moodle && ./tools/build-zip.sh`).
+1. Возьмите **`moodle/mod_cosmolab.zip`** — из [GitHub Releases](https://github.com/pavelb-coder/sim-kosmo/releases/latest)
+   или напрямую из ветки: `https://github.com/pavelb-coder/sim-kosmo/raw/moodle-plugin/moodle/mod_cosmolab.zip`
+   (пересобрать: `cd moodle && ./tools/build-zip.sh`).
 2. Moodle → **Администрирование сайта → Плагины → Установка плагинов** → загрузите ZIP.
 3. **Администрирование сайта → Уведомления** → завершите установку.
 4. В курсе: **Добавить элемент или ресурс → КосмоЛаб** → выберите лабораторию и практикум.
+
+> ⚠️ Кнопка «Code → Download ZIP» на GitHub отдаёт архив **всего репозитория**, а не плагина.
+> При его установке Moodle пишет «Не удается определить тип плагина…»: в архиве должно быть
+> ровно один корневой каталог `cosmolab/` с `version.php`. Проверка архива — `php moodle/tools/check-zip.php moodle/mod_cosmolab.zip`.
 
 Подробности (включая размещение своей копии платформы в школьной сети и типовые ошибки) —
 в [`moodle/mod/cosmolab/README.md`](moodle/mod/cosmolab/README.md).

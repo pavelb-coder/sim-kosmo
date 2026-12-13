@@ -5,7 +5,7 @@ set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC="$DIR/mod/cosmolab"
-OUT="$DIR/dist"
+OUT="$DIR"
 NAME="mod_cosmolab.zip"
 
 if [[ ! -d "$SRC" ]]; then
@@ -28,6 +28,14 @@ rm -rf "$STAGE/cosmolab/tests" "$STAGE/cosmolab/README.md" "$STAGE/cosmolab/node
 # чтобы одинаковые исходники давали побайтово одинаковый архив.
 find "$STAGE/cosmolab" -exec touch -t 202601010000.00 {} +
 ( cd "$STAGE" && find cosmolab | LC_ALL=C sort | zip -qX "$OUT/$NAME" -@ )
+
+# Проверяем архив так же, как его проверяет Moodle при установке.
+if command -v php >/dev/null 2>&1; then
+  if ! php "$DIR/tools/check-zip.php" "$OUT/$NAME"; then
+    echo "ОШИБКА: Moodle не сможет определить тип плагина в этом архиве." >&2
+    exit 1
+  fi
+fi
 
 echo "Готово: $OUT/$NAME ($(du -h "$OUT/$NAME" | cut -f1))"
 echo "Установка: Администрирование сайта → Плагины → Установка плагинов → $NAME"
