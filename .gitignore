@@ -1,8 +1,16 @@
+# Артефакты сборки портативной версии (node + встроенный сервер)
+release/
+portable/.cache/
+portable/bundle.js
+portable/sea-prep.blob
+portable/sea-config.json
+
+# Node.js
 node_modules/
+npm-debug.log*
+
+# Служебное
 .DS_Store
+*.tmp
 *.log
 .env
-.env.*
-*token*
-*secret*
-*credentials*

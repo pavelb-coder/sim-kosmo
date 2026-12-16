@@ -1,6 +1,6 @@
 {
   "name": "sim-kosmo",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "КосмоЛаб — виртуальные лаборатории и практикумы для Космоквантума",
   "homepage": "https://pavelb-coder.github.io/sim-kosmo/",
   "repository": {
@@ -10,7 +10,10 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js --port 8086",
-    "start:open": "node server.js --port 8086 --open"
+    "start:open": "node server.js --port 8086 --open",
+    "portable": "node portable/build-portable.mjs",
+    "portable:win": "node portable/build-portable.mjs --target win",
+    "portable:linux": "node portable/build-portable.mjs --target linux"
   },
   "license": "MIT"
 }
